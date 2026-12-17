@@ -1,0 +1,165 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pabel Football Academy | Official Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  
+  <body>
+    
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="logo-area">
+          <img src="/pic.png" alt="Pabel Football Academy Logo">
+          <div>
+            <h3>PABEL FOOTBALL ACADEMY</h3>
+            <span>KALAR BAZAR</span>
+          </div>
+        </a>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#players">Players</a>
+          <a href="#about">About</a>
+          <a href="admin-login.html" class="admin-link">Admin</a>
+        </nav>
+      </div>
+    </header>
+    
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <span class="small-title">WELCOME TO</span>
+          <h1>PABEL<br><span>FOOTBALL ACADEMY</span></h1>
+          <p>One team. One dream. One badge. We play together, fight together and grow together.</p>
+          <a href="#players" class="main-btn">MEET THE SQUAD <span>→</span></a>
+        </div>
+        <div class="hero-logo reveal">
+          <img src="/pic.png" alt="Club Logo">
+        </div>
+      </div>
+    </section>
+    
+    <!-- MATCH NOTICE -->
+    <section class="notice-section">
+      <div class="container">
+        <div class="match-notice">
+          <div class="notice-left">
+            <div class="football-icon">⚽</div>
+            <div>
+              <small>TODAY'S MATCH</small>
+              <h2 id="matchNotice">No match update available</h2>
+            </div>
+          </div>
+          <div class="match-badge">MATCHDAY</div>
+        </div>
+        
+        <div id="matchScoreboard" class="match-notice" style="display:none;margin-top:14px;align-items:center;justify-content:space-around;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img id="homeTeamLogo" alt="Home team logo" style="width:46px;height:46px;object-fit:contain;display:none;">
+            <strong id="homeTeamName">HOME</strong>
+          </div>
+          <strong id="matchScore" style="font-size:clamp(28px,5vw,42px);">0 - 0</strong>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong id="awayTeamName">AWAY</strong>
+            <img id="awayTeamLogo" alt="Away team logo" style="width:46px;height:46px;object-fit:contain;display:none;">
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- LEADERSHIP - ADMIN TAKI AIBO, HTML O AR LEADER NAI -->
+    <section class="leadership-section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="small-title">TEAM MANAGEMENT</span>
+            <h2>OUR <span>LEADERS</span></h2>
+          </div>
+          <div class="total-box">
+            <strong id="totalLeaders">0</strong>
+            <span>LEADERS<br>IN TEAM</span>
+          </div>
+        </div>
+        <div class="leadership-grid" id="leadersGrid">
+          <!-- Firebase Admin Panel taki Leader aibo -->
+        </div>
+      </div>
+    </section>
+    
+    <!-- PLAYERS - ADMIN TAKI AIBO, HTML O AR PLAYER NAI -->
+    <section class="players-section" id="players">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="small-title">OUR SQUAD</span>
+            <h2>MEET THE <span>PLAYERS</span></h2>
+          </div>
+          <div class="total-box">
+            <strong id="totalPlayers">0</strong>
+            <span>PLAYERS<br>IN TEAM</span>
+          </div>
+        </div>
+        <div class="players-grid" id="playersGrid">
+          <!-- Firebase Admin Panel taki Player aibo -->
+        </div>
+      </div>
+    </section>
+    
+    <!-- SUSPENDED PLAYERS -->
+    <section class="players-section suspended-section" id="suspendedPlayers">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="small-title">DISCIPLINARY LIST</span>
+            <h2>SUSPENDED <span>PLAYERS</span></h2>
+          </div>
+          <div class="total-box">
+            <strong id="suspendedCount">0</strong>
+            <span>SUSPENDED<br>PLAYERS</span>
+          </div>
+        </div>
+        <div class="players-grid" id="suspendedPlayersGrid">
+          <!-- Firebase suspended players will appear here -->
+        </div>
+      </div>
+    </section>
+    
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="small-title">OUR IDENTITY</span>
+            <h2>MORE THAN<br>A <span>TEAM.</span></h2>
+          </div>
+          <p>Pabel Football Academy is built on teamwork, discipline, respect and the love of football. We train hard, play fair, and fight together. Every player represents the badge with pride. We are not just a club, we are a family. We are the stars that shine in the evening.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-logo">
+          <img src="/pic.png" alt="Logo">
+          <div>
+            <strong>PABEL FOOTBALL ACADEMY</strong>
+            <small>KALAR BAZAR</small>
+          </div>
+        </div>
+        <p>© <span id="year"></span> Pabel Football Academy</p>
+      </div>
+    </footer>
+    
+    <script type="module" src="script.js"></script>
+  </body>
+  
+  </html>

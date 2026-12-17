@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Pabel Football Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+  
+  <header class="admin-header">
+    <div class="admin-nav">
+      <a href="index.html" class="admin-brand">
+        <img src="/pic.png" alt="Logo">
+        <div><strong>PABEL FOOTBALL ACADEMY</strong><small>ADMIN PANEL</small></div>
+      </a>
+      <div>
+        <a href="index.html" class="view-site">View Site</a>
+        <button id="logout" class="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+  
+  <main class="admin-container">
+    <div class="admin-title">
+      <div><span>CONTROL CENTER</span>
+        <h1>TEAM <span>MANAGER</span></h1>
+      </div>
+      <div id="saveStatus">Ready</div>
+    </div>
+    
+    <!-- COUNTS -->
+    <section class="admin-card">
+      <div class="card-icon">👥</div>
+      <div class="count-text"><small>TOTAL LEADERS</small><strong id="countLeaders">0</strong></div>
+      <div class="count-text"><small>TOTAL PLAYERS</small><strong id="countPlayers">0</strong></div>
+      <div class="count-text"><small>SUSPENDED</small><strong id="countSuspended">0</strong></div>
+    </section>
+    
+    <!-- MATCH NOTICE -->
+    <section class="admin-card">
+      <div class="card-content full">
+        <span>MATCHDAY NOTICE</span>
+        <h2>TODAY'S <b>NOTICE</b></h2>
+        <p>এই নোটিশ Home Page ও দেখাইবো।</p>
+        <textarea id="matchNotice" rows="3" placeholder="Example: Today at 5:00 PM - Pabel Football Academy vs ..."></textarea>
+        <button id="saveMatch" class="admin-button">SAVE MATCH NOTICE <span>✓</span></button>
+      </div>
+    </section>
+    
+    <!-- MATCH SCORE -->
+    <section class="admin-card">
+      <div class="card-content full">
+        <span>MATCH SCOREBOARD</span>
+        <h2>MATCH <b>SCORE</b></h2>
+        <div class="photo-grid">
+          <div class="photo-input"><label>HOME TEAM NAME</label><input id="homeTeamNameInput" type="text" placeholder="Pabel Football Academy"></div>
+          <div class="photo-input"><label>HOME TEAM LOGO URL</label><input id="homeTeamLogoInput" type="url" placeholder="https://..."></div>
+          <div class="photo-input"><label>HOME SCORE</label><input id="homeScoreInput" type="number" min="0" value="0"></div>
+          <div class="photo-input"><label>AWAY TEAM NAME</label><input id="awayTeamNameInput" type="text" placeholder="Opponent Team"></div>
+          <div class="photo-input"><label>AWAY TEAM LOGO URL</label><input id="awayTeamLogoInput" type="url" placeholder="https://..."></div>
+          <div class="photo-input"><label>AWAY SCORE</label><input id="awayScoreInput" type="number" min="0" value="0"></div>
+        </div>
+        <button id="saveScoreboard" class="admin-button" type="button">SAVE MATCH SCORE <span>→</span></button>
+        <button id="clearScoreboard" class="cancel-button" type="button">CLEAR SCORE</button>
+      </div>
+    </section>
+    
+    <!-- ADD LEADER -->
+    <section class="admin-card">
+      <div class="card-content full">
+        <span>TEAM MANAGEMENT</span>
+        <h2>ADD <b>LEADER</b></h2>
+        <div style="display:grid;gap:15px;margin-top:15px;">
+          <input id="leaderName" type="text" placeholder="Leader Name - Example: Mohsin Miah">
+          <input id="leaderRole" type="text" placeholder="Role - Example: TEAM MANAGER / HEAD COACH / CAPTAIN">
+          <input id="leaderPhoto" type="url" placeholder="Photo URL - https://...">
+          <button id="addLeader" class="admin-button" type="button">ADD LEADER <span>+</span></button>
+        </div>
+        <div style="margin-top:25px;"><span>CURRENT LEADERS</span>
+          <div id="leadersAdminList" style="margin-top:15px;"></div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- ADD PLAYER -->
+    <section class="admin-card">
+      <div class="card-content full">
+        <span>OUR SQUAD</span>
+        <h2>ADD <b>PLAYER</b></h2>
+        <div style="display:grid;gap:15px;margin-top:15px;">
+          <input id="playerName" type="text" placeholder="Player Name - Example: Tiswan Chy">
+          <input id="playerPosition" type="text" placeholder="Position - Example: CENTER BACK">
+          <input id="playerJersey" type="text" placeholder="Jersey Number - Example: 18">
+          <input id="playerPhoto" type="url" placeholder="Photo URL - https://...">
+          <button id="addPlayer" class="admin-button" type="button">ADD PLAYER <span>+</span></button>
+        </div>
+        <div style="margin-top:25px;"><span>CURRENT PLAYERS</span>
+          <div id="playersAdminList" style="margin-top:15px;"></div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SUSPENDED -->
+    <section class="admin-card">
+      <div class="card-content full">
+        <span>DISCIPLINARY MANAGEMENT</span>
+        <h2>SUSPENDED <b>PLAYERS</b></h2>
+        <div style="display:grid;gap:15px;margin-top:15px;">
+          <input id="suspendedName" type="text" placeholder="Player Name">
+          <input id="suspendedPosition" type="text" placeholder="Position">
+          <input id="suspendedJersey" type="text" placeholder="Jersey Number">
+          <input id="suspendedPhoto" type="url" placeholder="Photo URL - https://...">
+          <input id="suspendedDate" type="date">
+          <textarea id="suspendedReason" rows="3" placeholder="Reason"></textarea>
+          <button id="addSuspended" class="admin-button" type="button">ADD SUSPENDED PLAYER <span>+</span></button>
+        </div>
+        <div style="margin-top:25px;"><span>CURRENT SUSPENDED PLAYERS</span>
+          <div id="suspendedAdminList" style="margin-top:15px;"></div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="bottom-actions">
+      <button id="resetData" class="reset-button">RESET ALL DATA</button>
+    </div>
+  </main>
+  
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>

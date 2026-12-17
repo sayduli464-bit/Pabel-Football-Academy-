@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Pabel Football Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+<div class="login-box">
+<a href="index.html" class="back-button">← Back to Website</a>
+<div class="login-logo">
+<img src="/pic.png" alt="Pabel Football Academy">
+</div>
+<span class="login-small">PABEL FOOTBALL ACADEMY</span>
+<h1>ADMIN <span>LOGIN</span></h1>
+<p>Login with your Firebase admin account.</p>
+<form id="loginForm">
+<label>Email
+<input id="email" type="email" placeholder="Enter admin email" autocomplete="username" required>
+</label>
+<label>Password
+<input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+</label>
+<button type="submit" class="admin-button">LOGIN <span>→</span></button>
+<div id="loginError" class="login-error"></div>
+</form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA_fhVkxZeP9Jq6K7IoegrtwrbZm_E9fjA",
+    authDomain: "pavel-football-1e351.firebaseapp.com",
+    databaseURL: "https://pavel-football-1e351-default-rtdb.firebaseio.com",
+    projectId: "pavel-football-1e351",
+    storageBucket: "pavel-football-1e351.firebasestorage.app",
+    messagingSenderId: "423515063483",
+    appId: "1:423515063483:web:bb2dae93e2257a167ad59e",
+    measurementId: "G-6N1H95RYWR"
+  };
+
+  const ADMIN_UID = "J0BrfUkIoETWyLU7eIFfSdKe7pr2";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginForm = document.getElementById("loginForm");
+  const errorBox = document.getElementById("loginError");
+
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    errorBox.textContent = "";
+
+    try {
+      const result = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      if (result.user.uid !== ADMIN_UID) {
+        await signOut(auth);
+        errorBox.textContent = "You are not authorized as an admin.";
+        return;
+      }
+
+      window.location.href = "admin.html";
+
+    } catch (error) {
+      console.error(error);
+      errorBox.textContent = "Incorrect email or password.";
+    }
+  });
+</script>
+</body>
+</html>
